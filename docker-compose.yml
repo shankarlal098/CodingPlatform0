@@ -1,0 +1,79 @@
+# CodingPlatform0 ke ROOT me rakhni hai (backend aur frontend folders ke bagal me)
+
+# Backend aur worker dono ko same env chahiye: ek baar likho, do jagah use karo (&app-env = naam, *app-env = use)
+x-app-env: &app-env
+  DB_CONNECT_STRING: mongodb://mongo:27017/codingplatform
+  REDIS_HOST: redis
+  REDIS_PORT: "6379"
+  REDIS_USERNAME: ""
+  REDIS_PASSWORD: ""
+  REDIS_PASS: ""
+
+services:
+
+  # ---------- 1. MongoDB ----------
+  mongo:
+    image: mongo:7
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # ---------- 2. Redis ----------
+  redis:
+    image: redis:7
+    command: redis-server --appendonly yes
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # ---------- 3. Backend: sirf API ----------
+  backend:
+    build: ./backend
+    command: node src/index.js
+    ports:
+      - "4000:4000"                     # apna jo port hai wahi rakhna (.env ka PORT)
+    env_file:
+      - ./backend/.env
+    environment:
+      <<: *app-env                      # upar wala common env yahan aa gaya
+      RUN_WORKER: "false"               # index.js ko bolo: worker mat chalao
+    depends_on:
+      mongo:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  # ---------- 4. Worker: sirf BullMQ worker (same image, alag command) ----------
+  worker:
+    build: ./backend
+    command: node src/worker.js
+    env_file:
+      - ./backend/.env
+    environment:
+      <<: *app-env
+    depends_on:
+      mongo:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    # ports nahi, container_name nahi: tabhi --scale worker=3 chalega
+
+  # ---------- 5. Frontend ----------
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+volumes:
+  mongo-data:
+  redis-data:

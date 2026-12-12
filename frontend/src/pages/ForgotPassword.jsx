@@ -55,38 +55,38 @@ function ForgotPassword() {
   };
 
   return (
-    <div className="min-h-screen bg-base-200 flex items-center justify-center px-4">
+    <div className="cw-page flex items-center justify-center p-4 sm:p-6">
 
-      <div className="card w-full max-w-md bg-base-100 shadow-2xl border border-base-300">
+      <div className="cw-card w-full max-w-[400px]">
 
-        <div className="card-body">
+        <div className="p-6 sm:p-8 flex flex-col gap-1">
 
           {/* Icon */}
-          <div className="flex justify-center mb-2">
-            <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center text-3xl">
+          <div className="flex justify-center mb-4">
+            <div className="w-12 h-12 rounded-xl bg-indigo-500/10 ring-1 ring-inset ring-indigo-500/25 flex items-center justify-center text-2xl">
               📧
             </div>
           </div>
 
           {/* Heading */}
-          <h1 className="text-3xl font-bold text-center">
+          <h1 className="text-2xl font-semibold tracking-tight text-white text-center">
             Forgot Password
           </h1>
 
-          <p className="text-center text-sm opacity-70">
+          <p className="text-center text-sm leading-relaxed text-zinc-400 mt-1">
             Enter your registered email address and we'll send you a password reset link.
           </p>
 
           {/* Form */}
           <form
             onSubmit={handleSubmit}
-            className="mt-4"
+            className="mt-6"
           >
 
-            <div className="form-control">
+            <div className="flex flex-col">
 
-              <label className="label">
-                <span className="label-text font-medium">
+              <label className="mb-1.5">
+                <span className="text-[13px] font-medium text-zinc-300">
                   Email Address
                 </span>
               </label>
@@ -94,8 +94,8 @@ function ForgotPassword() {
               <input
                 type="email"
                 placeholder="john@example.com"
-                className={`input input-bordered w-full ${
-                  emailError ? "input-error" : ""
+                className={`cw-input ${
+                  emailError ? "cw-input-error" : ""
                 }`}
                 value={email}
                 onChange={(e) =>
@@ -104,7 +104,7 @@ function ForgotPassword() {
               />
 
               {emailError && (
-                <span className="text-error text-sm mt-1">
+                <span className="cw-field-error">
                   {emailError}
                 </span>
               )}
@@ -114,8 +114,8 @@ function ForgotPassword() {
             <button
               type="submit"
               disabled={loading}
-              className={`btn btn-primary w-full mt-6 ${
-                loading ? "loading" : ""
+              className={`cw-btn-primary w-full mt-5 ${
+                loading ? "opacity-70" : ""
               }`}
             >
               {loading
@@ -128,24 +128,24 @@ function ForgotPassword() {
           {/* Message */}
           {message && (
             <div
-              className={`alert mt-5 ${
+              className={`mt-5 ${
                 isSuccess
-                  ? "alert-success"
-                  : "alert-error"
+                  ? "cw-alert-success"
+                  : "cw-alert-error"
               }`}
             >
               <span>{message}</span>
             </div>
           )}
 
-          <div className="divider">
+          <div className="flex items-center gap-3 my-5 text-xs font-medium uppercase tracking-wider text-zinc-600 before:h-px before:flex-1 before:bg-white/[0.06] after:h-px after:flex-1 after:bg-white/[0.06]">
             OR
           </div>
 
           <div className="text-center">
             <NavLink
               to="/login"
-              className="link link-primary"
+              className="cw-link text-sm"
             >
               Back to Login
             </NavLink>

@@ -46,25 +46,25 @@ function ResetPassword() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-base-200">
-      <div className="card w-full max-w-md bg-base-100 shadow-xl">
-        <div className="card-body">
-          <h2 className="text-2xl font-bold text-center">
+    <div className="cw-page flex items-center justify-center p-4 sm:p-6">
+      <div className="cw-card w-full max-w-[400px]">
+        <div className="p-6 sm:p-8">
+          <h2 className="text-2xl font-semibold tracking-tight text-white text-center">
             Reset Password
           </h2>
           <form
             onSubmit={handleSubmit}
-            className="mt-4"
+            className="mt-6 space-y-4"
           >
-            <div className="form-control">
-              <label className="label">
-                <span className="label-text">
+            <div className="flex flex-col">
+              <label className="mb-1.5">
+                <span className="text-[13px] font-medium text-zinc-300">
                   New Password
                 </span>
               </label>
               <input
                 type="password"
-                className="input input-bordered"
+                className="cw-input"
                 value={password}
                 onChange={(e) =>
                   setPassword(
@@ -75,15 +75,15 @@ function ResetPassword() {
               />
             </div>
 
-            <div className="form-control mt-4">
-              <label className="label">
-                <span className="label-text">
+            <div className="flex flex-col">
+              <label className="mb-1.5">
+                <span className="text-[13px] font-medium text-zinc-300">
                   Confirm Password
                 </span>
               </label>
               <input
                 type="password"
-                className="input input-bordered"
+                className="cw-input"
                 value={confirmPassword}
                 onChange={(e) =>
                   setConfirmPassword(
@@ -96,9 +96,9 @@ function ResetPassword() {
             </div>
             <button
               type="submit"
-              className={`btn btn-primary w-full mt-6 ${
+              className={`cw-btn-primary w-full !mt-6 ${
                 loading
-                  ? "loading btn-disabled"
+                  ? "opacity-70"
                   : ""
               }`}
               disabled={loading}
@@ -109,7 +109,7 @@ function ResetPassword() {
             </button>
           </form>
           {message && (
-            <div className="alert alert-info mt-4">
+            <div className="mt-5 flex items-start gap-2.5 rounded-lg border border-sky-500/20 bg-sky-500/[0.08] px-3 py-2.5 text-[13px] leading-snug text-sky-300">
               <span>{message}</span>
             </div>
           )}

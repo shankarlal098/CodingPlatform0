@@ -44,13 +44,13 @@ function ChatAi({problem , messages ,  setMessages}) {
 
     return (
         <div className="flex flex-col h-screen max-h-[80vh] min-h-[500px]">
-            <div className="flex-1 overflow-y-auto p-4 space-y-4">
+            <div className="flex-1 overflow-y-auto px-1 py-4 space-y-3">
                 {messages.map((msg, index) => (
                     <div 
                         key={index} 
                         className={`chat ${msg.role === "user" ? "chat-end" : "chat-start"}`}
                     >
-                        <div className="chat-bubble bg-base-200 text-base-content">
+                        <div className="chat-bubble bg-[#161922] text-zinc-200 text-sm leading-6 border border-white/[0.06] max-w-[85%]">
                             {msg.parts[0].text}
                         </div>
                     </div>
@@ -59,17 +59,17 @@ function ChatAi({problem , messages ,  setMessages}) {
             </div>
             <form 
                 onSubmit={handleSubmit(onSubmit)} 
-                className="sticky bottom-0 p-4 bg-base-100 border-t"
+                className="sticky bottom-0 py-3 bg-[#0b0c10] border-t border-white/[0.06]"
             >
-                <div className="flex items-center">
+                <div className="flex items-center gap-2">
                     <input 
                         placeholder="Ask me anything" 
-                        className="input input-bordered flex-1" 
+                        className="cw-input flex-1" 
                         {...register("message", { required: true, minLength: 2 })}
                     />
                     <button 
                         type="submit" 
-                        className="btn btn-ghost ml-2"
+                        className="h-10 w-10 shrink-0 inline-flex items-center justify-center rounded-lg bg-indigo-500 text-white hover:bg-indigo-400 transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                         disabled={errors.message}
                     >
                         <Send size={20} />

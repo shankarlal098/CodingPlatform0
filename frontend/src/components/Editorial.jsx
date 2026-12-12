@@ -45,7 +45,7 @@ const Editorial = ({ secureUrl, thumbnailUrl, duration }) => {
 
   return (
     <div 
-      className="relative w-full max-w-2xl mx-auto rounded-xl overflow-hidden shadow-lg"
+      className="relative w-full max-w-2xl mx-auto rounded-xl overflow-hidden border border-white/[0.06] shadow-2xl shadow-black/40"
       onMouseEnter={() => setIsHovering(true)}
       onMouseLeave={() => setIsHovering(false)}
     >
@@ -60,7 +60,7 @@ const Editorial = ({ secureUrl, thumbnailUrl, duration }) => {
       
       {/* Video Controls Overlay */}
       <div 
-        className={`absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4 transition-opacity ${
+        className={`absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-4 transition-opacity duration-200 ${
           isHovering || !isPlaying ? 'opacity-100' : 'opacity-0'
         }`}
       >
@@ -79,7 +79,7 @@ const Editorial = ({ secureUrl, thumbnailUrl, duration }) => {
         
         {/* Progress Bar */}
         <div className="flex items-center w-full mt-2">
-          <span className="text-white text-sm mr-2">
+          <span className="text-white/90 text-xs font-mono tabular-nums mr-2">
             {formatTime(currentTime)}
           </span>
           <input
@@ -94,7 +94,7 @@ const Editorial = ({ secureUrl, thumbnailUrl, duration }) => {
             }}
             className="range range-primary range-xs flex-1"
           />
-          <span className="text-white text-sm ml-2">
+          <span className="text-white/90 text-xs font-mono tabular-nums ml-2">
             {formatTime(duration)}
           </span>
         </div>

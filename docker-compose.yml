@@ -1,6 +1,4 @@
-# CodingPlatform0 ke ROOT me rakhni hai (backend aur frontend folders ke bagal me)
 
-# Backend aur worker dono ko same env chahiye: ek baar likho, do jagah use karo (&app-env = naam, *app-env = use)
 x-app-env: &app-env
   DB_CONNECT_STRING: mongodb://mongo:27017/codingplatform
   REDIS_HOST: redis
